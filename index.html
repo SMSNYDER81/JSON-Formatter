@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON Formatter & Validator | Free Online JSON Beautifier & Path Tester</title>
+<meta name="description" content="Free JSON formatter, validator, and path tester. Paste raw JSON to instantly beautify, validate, and minify. Plain-English error messages. Your data never leaves your browser.">
+<link rel="canonical" href="https://jsonformat.tools/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"JSON Formatter & Validator","description":"Free online JSON formatter, validator, beautifier, and JSONPath tester. Instant syntax highlighting and plain-English error messages.","url":"https://jsonformat.tools/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0f1c2e;--navy2:#162438;--navy3:#1e3050;--navy4:#243a5e;--slate:#2c4a6e;
+  --line:rgba(255,255,255,0.07);--line2:rgba(255,255,255,0.13);
+  --text:#e8edf4;--text2:#9aadc4;--text3:#5c7a9e;
+  --gold:#c9a84c;--gold2:#e8c87a;--gold-dim:rgba(201,168,76,0.12);
+  --green:#4caf7d;--green-dim:rgba(76,175,125,0.12);--green-border:rgba(76,175,125,0.3);
+  --red:#e05252;--red-dim:rgba(224,82,82,0.12);--red-border:rgba(224,82,82,0.3);
+  --blue:#5b9bd5;--blue-dim:rgba(91,155,213,0.12);--blue-border:rgba(91,155,213,0.3);
+  --amber:#e8a94c;--amber-dim:rgba(232,169,76,0.12);
+  --purple:#9b7fd4;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Source Sans 3',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --r:6px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+
+/* HEADER */
+.site-header{border-bottom:1px solid var(--line2);padding:40px 24px 32px;text-align:center;position:relative}
+.site-header::after{content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.badge-top{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-dim);border-radius:20px;padding:4px 12px;margin-bottom:16px;background:var(--gold-dim)}
+.site-header h1{font-family:var(--serif);font-size:clamp(26px,4.5vw,42px);font-weight:700;line-height:1.15;margin-bottom:10px}
+.site-header h1 em{color:var(--gold);font-style:italic}
+.site-header p{font-size:15px;color:var(--text2);max-width:560px;margin:0 auto 16px}
+.feature-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.fpill{font-family:var(--mono);font-size:10px;letter-spacing:.07em;color:var(--text3);border:1px solid var(--line2);border-radius:4px;padding:3px 10px}
+.fpill.green{color:var(--green);border-color:var(--green-border);background:var(--green-dim)}
+
+/* LAYOUT */
+.wrap{max-width:1200px;margin:0 auto;padding:28px 20px 80px}
+
+/* PRIVACY NOTICE */
+.privacy-bar{display:flex;align-items:center;gap:10px;background:var(--green-dim);border:1px solid var(--green-border);border-radius:var(--r);padding:10px 16px;margin-bottom:20px;font-size:13px;color:var(--green)}
+.privacy-bar svg{flex-shrink:0;opacity:.9}
+
+/* TOOLBAR */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.toolbar-left{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.toolbar-right{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:11px;letter-spacing:.07em;padding:8px 14px;border-radius:var(--r);border:1px solid;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn-primary{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:500}
+.btn-primary:hover{background:var(--gold2);border-color:var(--gold2)}
+.btn-ghost{background:transparent;border-color:var(--line2);color:var(--text2)}
+.btn-ghost:hover{border-color:var(--text3);color:var(--text)}
+.btn-ghost.active{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+.btn-danger{background:transparent;border-color:var(--red-border);color:var(--red)}
+.btn-danger:hover{background:var(--red-dim)}
+.btn-green{background:var(--green-dim);border-color:var(--green-border);color:var(--green)}
+.btn-green:hover{background:rgba(76,175,125,0.2)}
+.indent-group{display:flex;gap:0;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+.indent-group .btn{border:none;border-radius:0;border-right:1px solid var(--line2);padding:8px 12px}
+.indent-group .btn:last-child{border-right:none}
+.indent-group .btn.active{background:var(--gold-dim);color:var(--gold)}
+
+/* EDITOR AREA */
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:768px){.editor-grid{grid-template-columns:1fr}}
+.pane{background:var(--navy2);border:1px solid var(--line2);border-radius:var(--r);display:flex;flex-direction:column;min-height:400px;transition:border-color .2s}
+.pane.error-state{border-color:var(--red-border)}
+.pane.valid-state{border-color:var(--green-border)}
+.pane-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line2);flex-shrink:0}
+.pane-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);display:flex;align-items:center;gap:8px}
+.pane-actions{display:flex;gap:6px}
+.pane-btn{font-family:var(--mono);font-size:10px;padding:4px 10px;border-radius:4px;border:1px solid var(--line2);background:transparent;color:var(--text3);cursor:pointer;transition:all .15s}
+.pane-btn:hover{color:var(--text);border-color:var(--text3)}
+.pane-btn.copied{color:var(--green);border-color:var(--green-border)}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--text3);transition:background .2s}
+.status-dot.valid{background:var(--green)}
+.status-dot.error{background:var(--red)}
+.status-dot.empty{background:var(--text3)}
+
+/* TEXTAREA / OUTPUT */
+.json-input{flex:1;background:transparent;border:none;outline:none;resize:none;color:var(--text);font-family:var(--mono);font-size:13px;line-height:1.7;padding:14px;width:100%;min-height:360px;tab-size:2}
+.json-input::placeholder{color:var(--text3)}
+.json-output{flex:1;overflow:auto;padding:14px;font-family:var(--mono);font-size:13px;line-height:1.7;min-height:360px;white-space:pre;word-break:break-all}
+.json-output:empty::before{content:'Formatted output appears here…';color:var(--text3)}
+
+/* SYNTAX HIGHLIGHTING */
+.j-key{color:#79b8ff}
+.j-str{color:#9ecbff}
+.j-num{color:#f8c555}
+.j-bool{color:#f97583}
+.j-null{color:#b392f0}
+.j-brace{color:var(--text3)}
+.j-comma{color:var(--text3)}
+
+/* ERROR PANEL */
+.error-panel{background:var(--red-dim);border:1px solid var(--red-border);border-radius:var(--r);padding:14px 18px;margin-bottom:16px;display:none}
+.error-panel.show{display:flex;gap:12px}
+.error-icon{font-size:18px;flex-shrink:0}
+.error-content{}
+.error-title{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.error-msg{font-size:14px;color:var(--text);line-height:1.5}
+.error-hint{font-size:12px;color:var(--text2);margin-top:4px}
+
+/* VALID PANEL */
+.valid-panel{background:var(--green-dim);border:1px solid var(--green-border);border-radius:var(--r);padding:10px 16px;margin-bottom:16px;display:none;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--green)}
+.valid-panel.show{display:flex}
+
+/* STATS BAR */
+.stats-bar{display:flex;flex-wrap:wrap;gap:16px;padding:10px 16px;background:var(--navy3);border:1px solid var(--line2);border-radius:var(--r);margin-bottom:16px;font-family:var(--mono);font-size:11px;color:var(--text3)}
+.stat-item{display:flex;gap:6px}
+.stat-label{}
+.stat-val{color:var(--gold)}
+
+/* TABS */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line2);margin-bottom:20px}
+.tab{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 18px;border:none;border-bottom:2px solid transparent;background:transparent;color:var(--text3);cursor:pointer;transition:all .2s;margin-bottom:-1px}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.tab:hover:not(.active){color:var(--text2)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* JSON PATH */
+.path-section{background:var(--navy2);border:1px solid var(--line2);border-radius:var(--r);padding:20px}
+.path-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.path-input-row{display:flex;gap:8px;margin-bottom:16px}
+.path-input{flex:1;background:var(--navy3);border:1px solid var(--line2);border-radius:var(--r);color:var(--text);font-family:var(--mono);font-size:13px;padding:10px 14px;outline:none;transition:border-color .2s}
+.path-input:focus{border-color:var(--gold)}
+.path-input::placeholder{color:var(--text3)}
+.path-result{background:var(--navy3);border:1px solid var(--line2);border-radius:var(--r);padding:14px;font-family:var(--mono);font-size:13px;min-height:80px;overflow:auto;white-space:pre;color:var(--text2)}
+.path-result.has-result{border-color:var(--blue-border);color:var(--text)}
+.path-result.no-result{color:var(--red);border-color:var(--red-border)}
+.path-examples{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.path-ex{font-family:var(--mono);font-size:11px;padding:3px 9px;border:1px solid var(--line2);border-radius:4px;color:var(--text3);cursor:pointer;transition:all .15s;background:transparent}
+.path-ex:hover{color:var(--blue);border-color:var(--blue-border)}
+
+/* DIFF */
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:768px){.diff-grid{grid-template-columns:1fr}}
+.diff-pane{background:var(--navy2);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+.diff-pane-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);padding:10px 14px;border-bottom:1px solid var(--line2)}
+.diff-textarea{width:100%;background:transparent;border:none;outline:none;resize:none;color:var(--text);font-family:var(--mono);font-size:12px;line-height:1.7;padding:12px 14px;min-height:200px;tab-size:2}
+.diff-output{background:var(--navy2);border:1px solid var(--line2);border-radius:var(--r);padding:14px;font-family:var(--mono);font-size:12px;line-height:1.9;min-height:120px;white-space:pre-wrap;overflow:auto}
+.diff-output:empty::before{content:'Differences appear here…';color:var(--text3)}
+.diff-add{background:rgba(76,175,125,0.15);color:var(--green);display:block;padding:0 4px;border-left:3px solid var(--green)}
+.diff-remove{background:rgba(224,82,82,0.15);color:var(--red);display:block;padding:0 4px;border-left:3px solid var(--red)}
+.diff-same{color:var(--text3)}
+.diff-stats{display:flex;gap:16px;font-family:var(--mono);font-size:11px;margin-bottom:10px}
+.diff-added-count{color:var(--green)}
+.diff-removed-count{color:var(--red)}
+
+/* SAMPLE BUTTONS */
+.sample-section{margin-bottom:16px}
+.sample-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.sample-btns{display:flex;flex-wrap:wrap;gap:6px}
+.sample-btn{font-family:var(--mono);font-size:11px;padding:5px 12px;border:1px solid var(--line2);border-radius:4px;background:transparent;color:var(--text3);cursor:pointer;transition:all .15s}
+.sample-btn:hover{color:var(--gold);border-color:var(--gold-dim)}
+
+/* FAQ */
+.faq-section{margin-top:48px;border-top:1px solid var(--line2);padding-top:32px}
+.faq-title{font-family:var(--serif);font-size:26px;font-weight:700;margin-bottom:24px}
+.faq-item{border-bottom:1px solid var(--line2);padding:4px 0}
+.faq-q{width:100%;text-align:left;background:transparent;border:none;color:var(--text);font-family:var(--sans);font-size:15px;font-weight:500;padding:16px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-q .arr{color:var(--text3);font-size:18px;flex-shrink:0;transition:transform .2s}
+.faq-item.open .faq-q .arr{transform:rotate(180deg);color:var(--gold)}
+.faq-a{font-size:14px;color:var(--text2);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s}
+.faq-item.open .faq-a{max-height:400px;padding-bottom:16px}
+
+/* FOOTER */
+.site-footer{border-top:1px solid var(--line2);padding:28px 24px;text-align:center}
+.footer-disc{max-width:600px;margin:0 auto;font-size:12px;color:var(--text3);line-height:1.6}
+.footer-copy{margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--text3)}
+
+/* URL IMPORT */
+.url-import-row{display:flex;gap:8px;margin-bottom:12px}
+.url-input{flex:1;background:var(--navy3);border:1px solid var(--line2);border-radius:var(--r);color:var(--text);font-family:var(--mono);font-size:12px;padding:8px 14px;outline:none;transition:border-color .2s}
+.url-input:focus{border-color:var(--gold)}
+.url-input::placeholder{color:var(--text3)}
+.fetch-status{font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:12px;min-height:16px}
+.fetch-status.success{color:var(--green)}
+.fetch-status.fail{color:var(--red)}
+
+@media(max-width:640px){
+  .toolbar{flex-direction:column;align-items:stretch}
+  .toolbar-left,.toolbar-right{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="badge-top">⚡ Instant · No server · Private</div>
+  <h1>JSON Formatter <em>&amp; Validator</em></h1>
+  <p>Paste raw JSON to instantly beautify, validate, and explore. Plain-English error messages. Your data never leaves your browser.</p>
+  <div class="feature-pills">
+    <span class="fpill green">🔒 100% client-side</span>
+    <span class="fpill">Syntax highlighting</span>
+    <span class="fpill">JSONPath tester</span>
+    <span class="fpill">Diff compare</span>
+    <span class="fpill">Plain-English errors</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- PRIVACY BAR -->
+  <div class="privacy-bar">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Your JSON is processed entirely in your browser — nothing is sent to any server. Safe for sensitive API keys, credentials, and private data.
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <button class="btn btn-primary" onclick="formatJSON()">▶ Format</button>
+      <button class="btn btn-ghost" onclick="minifyJSON()">⟨⟩ Minify</button>
+      <button class="btn btn-ghost" onclick="sortKeys()">↕ Sort Keys</button>
+      <div class="indent-group">
+        <button class="btn active" onclick="setIndent(2,this)" title="2-space indent">2</button>
+        <button class="btn" onclick="setIndent(4,this)" title="4-space indent">4</button>
+        <button class="btn" onclick="setIndent('tab',this)" title="Tab indent">⇥</button>
+      </div>
+    </div>
+    <div class="toolbar-right">
+      <button class="btn btn-ghost" onclick="copyOutput()">⎘ Copy</button>
+      <button class="btn btn-danger" onclick="clearAll()">✕ Clear</button>
+    </div>
+  </div>
+
+  <!-- ERROR / VALID PANELS -->
+  <div class="error-panel" id="errorPanel">
+    <div class="error-icon">⚠</div>
+    <div class="error-content">
+      <div class="error-title">Invalid JSON</div>
+      <div class="error-msg" id="errorMsg"></div>
+      <div class="error-hint" id="errorHint"></div>
+    </div>
+  </div>
+  <div class="valid-panel" id="validPanel">
+    <span>✓</span><span>Valid JSON</span><span id="validDetail" style="color:var(--text3)"></span>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar" id="statsBar" style="display:none">
+    <span class="stat-item"><span class="stat-label">Size:</span><span class="stat-val" id="statSize">—</span></span>
+    <span class="stat-item"><span class="stat-label">Keys:</span><span class="stat-val" id="statKeys">—</span></span>
+    <span class="stat-item"><span class="stat-label">Arrays:</span><span class="stat-val" id="statArrays">—</span></span>
+    <span class="stat-item"><span class="stat-label">Depth:</span><span class="stat-val" id="statDepth">—</span></span>
+    <span class="stat-item"><span class="stat-label">Type:</span><span class="stat-val" id="statType">—</span></span>
+  </div>
+
+  <!-- EDITOR -->
+  <div class="editor-grid">
+    <div class="pane" id="inputPane">
+      <div class="pane-header">
+        <span class="pane-label"><span class="status-dot empty" id="inputDot"></span>Input JSON</span>
+        <div class="pane-actions">
+          <button class="pane-btn" onclick="pasteFromClipboard()">Paste</button>
+          <button class="pane-btn" onclick="clearInput()">Clear</button>
+        </div>
+      </div>
+      <textarea class="json-input" id="jsonInput" spellcheck="false" placeholder='Paste your JSON here…
+
+{"name":"Dave","role":"admin","active":true}'></textarea>
+    </div>
+    <div class="pane" id="outputPane">
+      <div class="pane-header">
+        <span class="pane-label"><span class="status-dot empty" id="outputDot"></span>Formatted Output</span>
+        <div class="pane-actions">
+          <button class="pane-btn" id="copyBtn" onclick="copyOutput()">Copy</button>
+          <button class="pane-btn" onclick="downloadJSON()">Download</button>
+        </div>
+      </div>
+      <div class="json-output" id="jsonOutput"></div>
+    </div>
+  </div>
+
+  <!-- SAMPLE BUTTONS -->
+  <div class="sample-section">
+    <div class="sample-label">Try a sample:</div>
+    <div class="sample-btns">
+      <button class="sample-btn" onclick="loadSample('user')">👤 User object</button>
+      <button class="sample-btn" onclick="loadSample('api')">🌐 API response</button>
+      <button class="sample-btn" onclick="loadSample('nested')">🪆 Deeply nested</button>
+      <button class="sample-btn" onclick="loadSample('array')">📋 Array of records</button>
+      <button class="sample-btn" onclick="loadSample('broken')">💥 Broken JSON</button>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('path',this)">JSONPath Tester</button>
+    <button class="tab" onclick="switchTab('diff',this)">JSON Diff</button>
+    <button class="tab" onclick="switchTab('url',this)">URL Import</button>
+  </div>
+
+  <!-- JSON PATH TAB -->
+  <div class="tab-content active" id="tab-path">
+    <div class="path-section">
+      <div class="path-label">JSONPath Expression</div>
+      <div class="path-examples">
+        <span style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-right:4px;line-height:2">Examples:</span>
+        <button class="path-ex" onclick="setPath('$')">$</button>
+        <button class="path-ex" onclick="setPath('$.name')">$.name</button>
+        <button class="path-ex" onclick="setPath('$.users[0]')">$.users[0]</button>
+        <button class="path-ex" onclick="setPath('$.users[*].email')">$.users[*].email</button>
+        <button class="path-ex" onclick="setPath('$..id')">$..id</button>
+        <button class="path-ex" onclick="setPath('$.data.length')">$.data.length</button>
+      </div>
+      <div class="path-input-row">
+        <input class="path-input" id="pathInput" type="text" placeholder="$.users[0].name" oninput="testPath()">
+        <button class="btn btn-ghost" onclick="testPath()">Test</button>
+      </div>
+      <div class="path-label" style="margin-bottom:6px">Result</div>
+      <div class="path-result" id="pathResult">Enter a JSONPath expression above and format your JSON first…</div>
+    </div>
+  </div>
+
+  <!-- DIFF TAB -->
+  <div class="tab-content" id="tab-diff">
+    <div class="diff-grid">
+      <div class="diff-pane">
+        <div class="diff-pane-label">JSON A (original)</div>
+        <textarea class="diff-textarea" id="diffA" spellcheck="false" placeholder='{"version":1,"status":"active"}'></textarea>
+      </div>
+      <div class="diff-pane">
+        <div class="diff-pane-label">JSON B (modified)</div>
+        <textarea class="diff-textarea" id="diffB" spellcheck="false" placeholder='{"version":2,"status":"inactive","added":true}'></textarea>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="runDiff()" style="margin-bottom:14px">Compare JSON</button>
+    <div class="diff-stats" id="diffStats" style="display:none">
+      <span class="diff-added-count" id="diffAdded"></span>
+      <span class="diff-removed-count" id="diffRemoved"></span>
+    </div>
+    <div class="diff-output" id="diffOutput"></div>
+  </div>
+
+  <!-- URL IMPORT TAB -->
+  <div class="tab-content" id="tab-url">
+    <div class="path-section">
+      <div class="path-label">Fetch JSON from URL</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:12px;line-height:1.6">Paste a public API endpoint or raw JSON URL. The response will be loaded into the editor and formatted automatically. Works with any CORS-enabled endpoint.</p>
+      <div class="url-import-row">
+        <input class="url-input" id="urlInput" type="url" placeholder="https://api.example.com/data.json">
+        <button class="btn btn-primary" onclick="fetchURL()">Fetch</button>
+      </div>
+      <div class="fetch-status" id="fetchStatus"></div>
+      <div class="sample-label" style="margin-bottom:8px">Public API examples:</div>
+      <div class="sample-btns">
+        <button class="sample-btn" onclick="setURL('https://jsonplaceholder.typicode.com/users/1')">JSONPlaceholder user</button>
+        <button class="sample-btn" onclick="setURL('https://jsonplaceholder.typicode.com/posts')">JSONPlaceholder posts</button>
+        <button class="sample-btn" onclick="setURL('https://api.github.com/repos/torvalds/linux')">GitHub repo info</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <div class="faq-title">Frequently Asked Questions</div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">What is JSON formatting and why do I need it? <span class="arr">▾</span></button>
+      <div class="faq-a">JSON (JavaScript Object Notation) is the universal data format used by virtually every API, configuration file, and web service. When APIs return data or when you copy JSON from a database or log file, it often arrives as a single compressed line — called "minified" JSON — with no whitespace. While this is efficient for computers to transfer, it's nearly impossible for humans to read. A JSON formatter takes that dense blob and adds indentation and line breaks, transforming it into a structure where each key-value pair is on its own line and nested objects are visually indented. This makes it trivially easy to understand the data structure, find specific fields, and spot errors.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Is my JSON data safe? Can you see what I paste? <span class="arr">▾</span></button>
+      <div class="faq-a">Yes, completely safe. This tool runs 100% in your browser using JavaScript. When you paste JSON into the editor, it is processed entirely on your device — no data is transmitted to any server. You can verify this yourself by opening your browser's developer tools and checking the Network tab while using the tool; you will see zero outbound requests containing your data. This makes it safe to paste sensitive information like API keys, user records, configuration files with passwords, and internal data structures.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">What is JSONPath and how do I use the path tester? <span class="arr">▾</span></button>
+      <div class="faq-a">JSONPath is a query language for JSON, similar to how XPath works for XML. It lets you extract specific values from a JSON document using a path expression. The root of any JSON document is represented by <code>$</code>. You navigate into objects using dot notation: <code>$.user.name</code> gets the "name" key inside the "user" object. Square brackets let you access array indices: <code>$.items[0]</code> gets the first item. The wildcard <code>[*]</code> matches all elements: <code>$.users[*].email</code> returns all email addresses. The recursive descent operator <code>..</code> searches at any depth: <code>$..id</code> finds every "id" key anywhere in the document. Format your JSON first, then enter a path expression in the JSONPath Tester tab.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">What's the difference between formatting and minifying? <span class="arr">▾</span></button>
+      <div class="faq-a">Formatting (also called "beautifying" or "prettifying") adds whitespace — indentation and newlines — to make JSON readable by humans. Minifying does the opposite: it strips all unnecessary whitespace to produce the smallest possible JSON string. Formatted JSON is what you want when reading, debugging, or documenting. Minified JSON is what you want when transmitting data over a network or storing it in a database, since it reduces file size. The actual data content is identical — just the whitespace changes.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Why does my JSON show an error even though it looks right? <span class="arr">▾</span></button>
+      <div class="faq-a">The most common JSON errors are: (1) Trailing commas — JSON does not allow a comma after the last item in an object or array, even though JavaScript does. (2) Single quotes — JSON requires double quotes for all strings and keys. Single quotes are invalid. (3) Unquoted keys — unlike JavaScript object literals, JSON requires every key to be wrapped in double quotes. (4) Comments — JSON does not support comments of any kind. Remove any <code>// comment</code> or <code>/* block comment */</code> before parsing. (5) Missing or extra brackets — every opening brace or bracket must have a matching closing one. Our error messages identify the exact line and character where the problem occurs, along with a plain-English explanation of how to fix it.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <div class="footer-disc">This tool processes all data client-side in your browser. No data is transmitted to external servers. For reference only — always validate critical data in your own environment.</div>
+  <div class="footer-copy">© 2026 JSON Formatter Tools · Free forever</div>
+</footer>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────────────────
+let currentIndent = 2;
+let lastParsed = null;
+
+// ── SAMPLES ───────────────────────────────────────────────────────────────
+const SAMPLES = {
+  user: `{"id":1,"name":"Sarah Chen","email":"sarah@example.com","role":"admin","active":true,"created":"2024-01-15","profile":{"avatar":"https://cdn.example.com/avatars/sarah.png","bio":"Senior developer and open source contributor","social":{"github":"sarahchen","twitter":"@sarahdev"}},"permissions":["read","write","delete","admin"]}`,
+
+  api: `{"status":"success","code":200,"data":{"users":[{"id":1,"name":"Alice Johnson","email":"alice@acme.com","department":"Engineering","active":true},{"id":2,"name":"Bob Martinez","email":"bob@acme.com","department":"Design","active":true},{"id":3,"name":"Carol White","email":"carol@acme.com","department":"Marketing","active":false}],"pagination":{"page":1,"per_page":10,"total":3,"total_pages":1}},"meta":{"request_id":"req_8f4a2c","timestamp":"2026-04-21T10:30:00Z","version":"v2"}}`,
+
+  nested: `{"company":{"name":"Acme Corp","founded":1987,"headquarters":{"city":"San Francisco","state":"CA","country":"USA","coordinates":{"lat":37.7749,"lng":-122.4194}},"divisions":{"engineering":{"headcount":450,"teams":{"platform":{"lead":"Dave K","members":12},"frontend":{"lead":"Maria S","members":8}}},"sales":{"headcount":120,"regions":["North","South","East","West"]}}}}`,
+
+  array: `[{"id":1,"sku":"WDG-001","name":"Widget Pro","price":49.99,"stock":142,"tags":["hardware","bestseller"]},{"id":2,"sku":"WDG-002","name":"Widget Lite","price":24.99,"stock":0,"tags":["hardware","discontinued"]},{"id":3,"sku":"SFT-001","name":"SuperSoft License","price":199.00,"stock":999,"tags":["software","subscription"]},{"id":4,"sku":"SVC-001","name":"Annual Support","price":299.00,"stock":null,"tags":["service"]}]`,
+
+  broken: `{"name": "Dave", "role": "admin" "active": true, "score": 99.5, "tags": ["dev", "ops",]}`
+};
+
+function loadSample(key) {
+  document.getElementById('jsonInput').value = SAMPLES[key];
+  formatJSON();
+}
+
+// ── FORMAT ─────────────────────────────────────────────────────────────────
+function formatJSON() {
+  const raw = document.getElementById('jsonInput').value.trim();
+  if (!raw) { clearState(); return; }
+
+  try {
+    const parsed = JSON.parse(raw);
+    lastParsed = parsed;
+    const indent = currentIndent === 'tab' ? '\t' : currentIndent;
+    const formatted = JSON.stringify(parsed, null, indent);
+    document.getElementById('jsonOutput').innerHTML = syntaxHighlight(formatted);
+    showValid(parsed);
+    updateStats(parsed, raw, formatted);
+    setDotState('inputDot', 'valid');
+    setDotState('outputDot', 'valid');
+    document.getElementById('inputPane').className = 'pane valid-state';
+    document.getElementById('outputPane').className = 'pane valid-state';
+    testPath();
+  } catch(e) {
+    lastParsed = null;
+    showError(e, raw);
+    document.getElementById('jsonOutput').innerHTML = '';
+    setDotState('inputDot', 'error');
+    setDotState('outputDot', 'empty');
+    document.getElementById('inputPane').className = 'pane error-state';
+    document.getElementById('outputPane').className = 'pane';
+    document.getElementById('statsBar').style.display = 'none';
+  }
+}
+
+// Auto-format on input with debounce
+let debounceTimer;
+document.getElementById('jsonInput').addEventListener('input', () => {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(formatJSON, 400);
+});
+
+// ── SYNTAX HIGHLIGHT ───────────────────────────────────────────────────────
+function syntaxHighlight(json) {
+  json = json.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?|[{}\[\],])/g, match => {
+    let cls = 'j-num';
+    if (/^"/.test(match)) {
+      if (/:$/.test(match)) cls = 'j-key';
+      else cls = 'j-str';
+    } else if (/true|false/.test(match)) cls = 'j-bool';
+    else if (/null/.test(match)) cls = 'j-null';
+    else if (/[{}\[\]]/.test(match)) cls = 'j-brace';
+    else if (/,/.test(match)) cls = 'j-comma';
+    return `<span class="${cls}">${match}</span>`;
+  });
+}
+
+// ── ERROR MESSAGES ─────────────────────────────────────────────────────────
+function showError(e, raw) {
+  const msg = e.message;
+  let plain = msg;
+  let hint = '';
+
+  // Extract position
+  const posMatch = msg.match(/position (\d+)/i) || msg.match(/at (\d+)/i);
+  const pos = posMatch ? parseInt(posMatch[1]) : null;
+
+  if (pos !== null && raw) {
+    const before = raw.substring(Math.max(0,pos-20), pos);
+    const ch = raw[pos] || 'end of input';
+    const line = raw.substring(0,pos).split('\n').length;
+    const col = pos - raw.lastIndexOf('\n', pos-1);
+
+    if (/trailing comma/i.test(msg) || (ch === ']' || ch === '}')) {
+      plain = `Trailing comma on line ${line} — JSON doesn't allow a comma after the last item.`;
+      hint = `Fix: remove the comma before "${ch}" on line ${line}.`;
+    } else if (ch === "'" || before.includes("'")) {
+      plain = `Single quotes found near line ${line} — JSON requires double quotes for all strings.`;
+      hint = `Fix: replace ' with " around your strings.`;
+    } else if (/unexpected token/i.test(msg)) {
+      plain = `Unexpected character "${ch}" at line ${line}, column ${col}.`;
+      if (before.trim().endsWith('"') && ch !== ':' && ch !== ',') {
+        hint = `Hint: you may be missing a colon (:) between a key and its value.`;
+      } else if (ch === undefined) {
+        hint = `Hint: your JSON appears to end abruptly — check for a missing closing bracket or brace.`;
+      } else {
+        hint = `Hint: check that all keys are in "double quotes" and values are correctly formatted.`;
+      }
+    } else if (/end of json/i.test(msg) || /unexpected end/i.test(msg)) {
+      plain = `Unexpected end of input — your JSON is incomplete.`;
+      hint = `Hint: count your opening and closing brackets { } and [ ] — they must match.`;
+    } else {
+      plain = `Syntax error at line ${line}: ${msg}`;
+    }
+  }
+
+  document.getElementById('errorMsg').textContent = plain;
+  document.getElementById('errorHint').textContent = hint;
+  document.getElementById('errorPanel').className = 'error-panel show';
+  document.getElementById('validPanel').className = 'valid-panel';
+}
+
+function showValid(parsed) {
+  document.getElementById('errorPanel').className = 'error-panel';
+  const type = Array.isArray(parsed) ? `array with ${parsed.length} item${parsed.length!==1?'s':''}` :
+    typeof parsed === 'object' && parsed !== null ? `object with ${Object.keys(parsed).length} key${Object.keys(parsed).length!==1?'s':''}` :
+    typeof parsed;
+  document.getElementById('validDetail').textContent = `· ${type}`;
+  document.getElementById('validPanel').className = 'valid-panel show';
+}
+
+// ── STATS ──────────────────────────────────────────────────────────────────
+function updateStats(parsed, raw, formatted) {
+  const bytes = new Blob([raw]).size;
+  const label = bytes < 1024 ? `${bytes} B` : `${(bytes/1024).toFixed(1)} KB`;
+  document.getElementById('statSize').textContent = label;
+  document.getElementById('statKeys').textContent = countKeys(parsed);
+  document.getElementById('statArrays').textContent = countArrays(parsed);
+  document.getElementById('statDepth').textContent = getDepth(parsed);
+  document.getElementById('statType').textContent = Array.isArray(parsed) ? 'Array' : typeof parsed === 'object' && parsed !== null ? 'Object' : typeof parsed;
+  document.getElementById('statsBar').style.display = 'flex';
+}
+
+function countKeys(obj, count=0) {
+  if (typeof obj !== 'object' || obj === null) return count;
+  if (Array.isArray(obj)) { obj.forEach(i => { count = countKeys(i, count); }); return count; }
+  count += Object.keys(obj).length;
+  Object.values(obj).forEach(v => { count = countKeys(v, count); });
+  return count;
+}
+
+function countArrays(obj, count=0) {
+  if (typeof obj !== 'object' || obj === null) return count;
+  if (Array.isArray(obj)) { count++; obj.forEach(i => { count = countArrays(i, count); }); return count; }
+  Object.values(obj).forEach(v => { count = countArrays(v, count); });
+  return count;
+}
+
+function getDepth(obj, depth=0) {
+  if (typeof obj !== 'object' || obj === null) return depth;
+  const vals = Array.isArray(obj) ? obj : Object.values(obj);
+  if (vals.length === 0) return depth+1;
+  return Math.max(...vals.map(v => getDepth(v, depth+1)));
+}
+
+// ── MINIFY / SORT ──────────────────────────────────────────────────────────
+function minifyJSON() {
+  const raw = document.getElementById('jsonInput').value.trim();
+  if (!raw) return;
+  try {
+    const parsed = JSON.parse(raw);
+    const minified = JSON.stringify(parsed);
+    document.getElementById('jsonInput').value = minified;
+    document.getElementById('jsonOutput').innerHTML = syntaxHighlight(minified);
+    showValid(parsed);
+  } catch(e) { showError(e, raw); }
+}
+
+function sortKeys() {
+  const raw = document.getElementById('jsonInput').value.trim();
+  if (!raw) return;
+  try {
+    const parsed = JSON.parse(raw);
+    const sorted = sortObj(parsed);
+    const indent = currentIndent === 'tab' ? '\t' : currentIndent;
+    const out = JSON.stringify(sorted, null, indent);
+    document.getElementById('jsonInput').value = out;
+    document.getElementById('jsonOutput').innerHTML = syntaxHighlight(out);
+    lastParsed = sorted;
+    showValid(sorted);
+  } catch(e) { showError(e, raw); }
+}
+
+function sortObj(obj) {
+  if (Array.isArray(obj)) return obj.map(sortObj);
+  if (typeof obj !== 'object' || obj === null) return obj;
+  return Object.keys(obj).sort().reduce((acc, k) => { acc[k] = sortObj(obj[k]); return acc; }, {});
+}
+
+// ── INDENT ─────────────────────────────────────────────────────────────────
+function setIndent(val, btn) {
+  currentIndent = val;
+  document.querySelectorAll('.indent-group .btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (lastParsed !== null) {
+    const indent = currentIndent === 'tab' ? '\t' : currentIndent;
+    document.getElementById('jsonOutput').innerHTML = syntaxHighlight(JSON.stringify(lastParsed, null, indent));
+  }
+}
+
+// ── JSONPATH ───────────────────────────────────────────────────────────────
+function setPath(p) {
+  document.getElementById('pathInput').value = p;
+  testPath();
+}
+
+function testPath() {
+  if (!lastParsed) {
+    document.getElementById('pathResult').textContent = 'Format valid JSON first, then enter a path expression…';
+    document.getElementById('pathResult').className = 'path-result';
+    return;
+  }
+  const path = document.getElementById('pathInput').value.trim();
+  if (!path) { document.getElementById('pathResult').textContent = 'Enter a JSONPath expression above…'; return; }
+
+  try {
+    const results = jsonPath(lastParsed, path);
+    if (results === false || (Array.isArray(results) && results.length === 0)) {
+      document.getElementById('pathResult').textContent = 'No match found for this path.';
+      document.getElementById('pathResult').className = 'path-result no-result';
+    } else {
+      const out = results.length === 1 ? JSON.stringify(results[0], null, 2) : JSON.stringify(results, null, 2);
+      document.getElementById('pathResult').textContent = out;
+      document.getElementById('pathResult').className = 'path-result has-result';
+    }
+  } catch(e) {
+    document.getElementById('pathResult').textContent = 'Invalid path expression: ' + e.message;
+    document.getElementById('pathResult').className = 'path-result no-result';
+  }
+}
+
+// Lightweight JSONPath engine
+function jsonPath(obj, expr) {
+  if (!expr.startsWith('$')) throw new Error('Path must start with $');
+  const tokens = tokenizePath(expr.slice(1));
+  return evalPath([obj], tokens);
+}
+
+function tokenizePath(str) {
+  const tokens = [];
+  let i = 0;
+  while (i < str.length) {
+    if (str[i] === '.') {
+      i++;
+      if (str[i] === '.') { i++; tokens.push({type:'recurse'}); }
+      const key = str.slice(i).match(/^[a-zA-Z_$][a-zA-Z0-9_$]*/);
+      if (key) { tokens.push({type:'key', val: key[0]}); i += key[0].length; }
+    } else if (str[i] === '[') {
+      i++;
+      const end = str.indexOf(']', i);
+      const inner = str.slice(i, end).trim();
+      i = end + 1;
+      if (inner === '*') tokens.push({type:'all'});
+      else if (/^\d+$/.test(inner)) tokens.push({type:'index', val: parseInt(inner)});
+      else if (inner.startsWith('"') || inner.startsWith("'")) tokens.push({type:'key', val: inner.slice(1,-1)});
+      else tokens.push({type:'key', val: inner});
+    } else { break; }
+  }
+  return tokens;
+}
+
+function evalPath(nodes, tokens) {
+  if (tokens.length === 0) return nodes;
+  const [tok, ...rest] = tokens;
+  let next = [];
+  if (tok.type === 'key') {
+    nodes.forEach(n => { if (n && typeof n === 'object' && !Array.isArray(n) && tok.val in n) next.push(n[tok.val]); });
+  } else if (tok.type === 'index') {
+    nodes.forEach(n => { if (Array.isArray(n) && tok.val < n.length) next.push(n[tok.val]); });
+  } else if (tok.type === 'all') {
+    nodes.forEach(n => { if (Array.isArray(n)) next.push(...n); else if (n && typeof n === 'object') next.push(...Object.values(n)); });
+  } else if (tok.type === 'recurse') {
+    nodes.forEach(n => next.push(...recurse(n)));
+    if (rest.length > 0 && rest[0].type === 'key') {
+      const keyTok = rest.shift();
+      const filtered = [];
+      next.forEach(n => { if (n && typeof n === 'object' && !Array.isArray(n) && keyTok.val in n) filtered.push(n[keyTok.val]); });
+      return evalPath(filtered, rest);
+    }
+    return evalPath(next, rest);
+  }
+  return evalPath(next, rest);
+}
+
+function recurse(obj) {
+  const result = [obj];
+  if (obj && typeof obj === 'object') {
+    const vals = Array.isArray(obj) ? obj : Object.values(obj);
+    vals.forEach(v => result.push(...recurse(v)));
+  }
+  return result;
+}
+
+// ── DIFF ───────────────────────────────────────────────────────────────────
+function runDiff() {
+  const aRaw = document.getElementById('diffA').value.trim();
+  const bRaw = document.getElementById('diffB').value.trim();
+  if (!aRaw || !bRaw) { document.getElementById('diffOutput').textContent = 'Paste JSON into both panels above.'; return; }
+
+  let parsedA, parsedB;
+  try { parsedA = JSON.parse(aRaw); } catch(e) { document.getElementById('diffOutput').textContent = 'JSON A is invalid: ' + e.message; return; }
+  try { parsedB = JSON.parse(bRaw); } catch(e) { document.getElementById('diffOutput').textContent = 'JSON B is invalid: ' + e.message; return; }
+
+  const flatA = flattenObj(parsedA);
+  const flatB = flattenObj(parsedB);
+  const allKeys = new Set([...Object.keys(flatA), ...Object.keys(flatB)]);
+
+  let added = 0, removed = 0;
+  let lines = [];
+
+  allKeys.forEach(k => {
+    const inA = k in flatA;
+    const inB = k in flatB;
+    if (!inA) { added++; lines.push({type:'add', key:k, val:flatB[k]}); }
+    else if (!inB) { removed++; lines.push({type:'remove', key:k, val:flatA[k]}); }
+    else if (JSON.stringify(flatA[k]) !== JSON.stringify(flatB[k])) {
+      removed++; added++;
+      lines.push({type:'remove', key:k, val:flatA[k]});
+      lines.push({type:'add', key:k, val:flatB[k]});
+    } else {
+      lines.push({type:'same', key:k, val:flatA[k]});
+    }
+  });
+
+  if (added === 0 && removed === 0) {
+    document.getElementById('diffOutput').textContent = '✓ The two JSON documents are identical.';
+    document.getElementById('diffStats').style.display = 'none';
+    return;
+  }
+
+  document.getElementById('diffAdded').textContent = `+${added} added`;
+  document.getElementById('diffRemoved').textContent = `-${removed} removed`;
+  document.getElementById('diffStats').style.display = 'flex';
+
+  const html = lines.map(l => {
+    const v = JSON.stringify(l.val);
+    if (l.type === 'add') return `<span class="diff-add">+ ${escHtml(l.key)}: ${escHtml(v)}</span>`;
+    if (l.type === 'remove') return `<span class="diff-remove">- ${escHtml(l.key)}: ${escHtml(v)}</span>`;
+    return `<span class="diff-same">  ${escHtml(l.key)}: ${escHtml(v)}</span>`;
+  }).join('\n');
+
+  document.getElementById('diffOutput').innerHTML = html;
+}
+
+function flattenObj(obj, prefix='', res={}) {
+  if (typeof obj !== 'object' || obj === null) { res[prefix||'(root)'] = obj; return res; }
+  if (Array.isArray(obj)) {
+    obj.forEach((v,i) => flattenObj(v, `${prefix}[${i}]`, res));
+    return res;
+  }
+  Object.entries(obj).forEach(([k,v]) => flattenObj(v, prefix ? `${prefix}.${k}` : k, res));
+  return res;
+}
+
+function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// ── URL IMPORT ─────────────────────────────────────────────────────────────
+function setURL(url) {
+  document.getElementById('urlInput').value = url;
+}
+
+async function fetchURL() {
+  const url = document.getElementById('urlInput').value.trim();
+  if (!url) return;
+  const status = document.getElementById('fetchStatus');
+  status.textContent = 'Fetching…';
+  status.className = 'fetch-status';
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
+    const text = await res.text();
+    JSON.parse(text); // validate
+    document.getElementById('jsonInput').value = text;
+    formatJSON();
+    status.textContent = `✓ Fetched ${new Blob([text]).size > 1024 ? (new Blob([text]).size/1024).toFixed(1)+'KB' : new Blob([text]).size+'B'} from ${new URL(url).hostname}`;
+    status.className = 'fetch-status success';
+    // Switch to main tab view
+    switchTab('path', document.querySelector('.tab'));
+  } catch(e) {
+    status.textContent = `✗ Failed: ${e.message}. The API may not allow cross-origin requests (CORS).`;
+    status.className = 'fetch-status fail';
+  }
+}
+
+// ── UTILITIES ──────────────────────────────────────────────────────────────
+function copyOutput() {
+  const out = document.getElementById('jsonOutput').innerText;
+  if (!out) return;
+  navigator.clipboard.writeText(out).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied!';
+    btn.className = 'pane-btn copied';
+    setTimeout(() => { btn.textContent = 'Copy'; btn.className = 'pane-btn'; }, 1500);
+  });
+}
+
+function downloadJSON() {
+  const out = document.getElementById('jsonOutput').innerText;
+  if (!out) return;
+  const blob = new Blob([out], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'formatted.json';
+  a.click();
+}
+
+async function pasteFromClipboard() {
+  try {
+    const text = await navigator.clipboard.readText();
+    document.getElementById('jsonInput').value = text;
+    formatJSON();
+  } catch(e) { alert('Clipboard access denied. Please paste manually.'); }
+}
+
+function clearInput() {
+  document.getElementById('jsonInput').value = '';
+  clearState();
+}
+
+function clearAll() {
+  document.getElementById('jsonInput').value = '';
+  clearState();
+}
+
+function clearState() {
+  lastParsed = null;
+  document.getElementById('jsonOutput').innerHTML = '';
+  document.getElementById('errorPanel').className = 'error-panel';
+  document.getElementById('validPanel').className = 'valid-panel';
+  document.getElementById('statsBar').style.display = 'none';
+  setDotState('inputDot','empty');
+  setDotState('outputDot','empty');
+  document.getElementById('inputPane').className = 'pane';
+  document.getElementById('outputPane').className = 'pane';
+}
+
+function setDotState(id, state) {
+  const el = document.getElementById(id);
+  el.className = `status-dot ${state}`;
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-'+tabId).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t => {
+    if(t.getAttribute('onclick') && t.getAttribute('onclick').includes(`'${tabId}'`)) t.classList.add('active');
+  });
+}
+
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
